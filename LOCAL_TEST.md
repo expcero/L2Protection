@@ -36,5 +36,5 @@ inicializa y salieron del proyecto de Visual Studio.
 Verificación: compilación Release/Win32 correcta en `build-local/`; la DLL
 resultante no contiene los textos del panel y conserva la exportación
 `DirectXSetupGetVersion`. Instalada en `C:\game\l2-bhwd-test\system`; la DLL
-anterior quedó como `dsetup.dll.anterior` en esa carpeta. Falta confirmar en el
-cliente que el panel no aparece y que el ingreso con BHWD sigue funcionando.
+anterior quedó como `dsetup.dll.anterior` en esa carpeta. El usuario confirmó en
+el cliente que el panel ya no aparece y que pudo ingresar al juego.
