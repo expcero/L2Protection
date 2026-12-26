@@ -89,9 +89,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AccountLogin.cpp" />
-    <ClCompile Include="AccountOverlay.cpp" />
-    <ClCompile Include="AccountVault.cpp" />
     <ClCompile Include="AntiCheat.cpp" />
     <ClCompile Include="ClientInstanceManager.cpp" />
     <ClCompile Include="FileProtection.cpp" />
@@ -108,9 +105,6 @@
     <None Include="protect_splash.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AccountLogin.h" />
-    <ClInclude Include="AccountOverlay.h" />
-    <ClInclude Include="AccountVault.h" />
     <ClInclude Include="AntiCheat.h" />
     <ClInclude Include="ClientInstanceManager.h" />
     <ClInclude Include="FileProtection.h" />

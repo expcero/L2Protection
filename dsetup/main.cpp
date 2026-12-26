@@ -56,9 +56,6 @@ void ProtectionLog(const char* event)
  
 #include "ProtectionUI.h"
 #include "ClientInstanceManager.h"
-#include "AccountOverlay.h"
-#include "AccountVault.h"
-#include "AccountLogin.h"
 
 #pragma comment(lib, "ws2_32.lib")
 #pragma comment(lib, "iphlpapi.lib")
@@ -762,18 +759,6 @@ DWORD WINAPI BootstrapThread(LPVOID)
     ProtectionLog("bootstrap: payload prepared");
     InstallHooks();
    
-    AccountVault_Initialize();
-    AccountLogin_Initialize();
-
-    AccountOverlay_Initialize(g_ModuleHandle);
-
-    CreateThread(NULL, 0, [](LPVOID) -> DWORD
-        {
-            Sleep(2500);
-            AccountOverlay_Show();
-            return 0;
-        }, NULL, 0, NULL);
-
 
     if (InitializeSharedState())
     {
@@ -832,9 +817,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID)
         }
 
         CloseSharedState();
-        AccountOverlay_Shutdown();
-        AccountLogin_Shutdown();
-        AccountVault_Shutdown();
         ClientInstanceManager::Release();
     }
 

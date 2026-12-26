@@ -25,3 +25,16 @@ de todos los módulos de protección ni de todos los formatos de envío Winsock.
 La base editable del parche se conserva en
 `C:\proyect\L2JGerman-Interlude\client-patch`; sus binarios son locales,
 no se incluyen en los commits y requieren respaldo externo.
+
+## 2026-12-26 — Se quita el Auto Login
+
+Se eliminó el panel «Auto Login» que aparecía junto al cliente, con sus tres
+módulos: `AccountOverlay` (ventana y tecla INSERT), `AccountVault` (cuentas
+guardadas en disco) y `AccountLogin` (ingreso automático). `main.cpp` ya no los
+inicializa y salieron del proyecto de Visual Studio.
+
+Verificación: compilación Release/Win32 correcta en `build-local/`; la DLL
+resultante no contiene los textos del panel y conserva la exportación
+`DirectXSetupGetVersion`. Instalada en `C:\game\l2-bhwd-test\system`; la DLL
+anterior quedó como `dsetup.dll.anterior` en esa carpeta. Falta confirmar en el
+cliente que el panel no aparece y que el ingreso con BHWD sigue funcionando.
